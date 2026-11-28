@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑色極簡時鐘</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  overflow: hidden;
+}
+
+.stage {
+  width: min(100vw, 177.7778vh);
+  height: min(100vh, 56.25vw);
+  margin: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2vh;
+}
+
+.clock {
+  font-size: clamp(48px, 10vw, 160px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: clamp(20px, 3vw, 42px);
+  letter-spacing: 0.12em;
+}
+
+.weekday {
+  color: #777;
+  font-size: clamp(12px, 1.5vw, 20px);
+  letter-spacing: 0.3em;
+}
+
+@media (max-width: 700px) {
+  .stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    gap: 3vh;
+  }
+
+  .clock {
+    font-size: clamp(44px, 13vw, 90px);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="stage">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date">2026 年 01 月 01 日</div>
+  <div class="weekday" id="weekday">THURSDAY</div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  const pad = n => String(n).padStart(2, '0');
+
+  document.getElementById('clock').textContent =
+    `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+  document.getElementById('date').textContent =
+    `${now.getFullYear()} 年 ${pad(now.getMonth()+1)} 月 ${pad(now.getDate())} 日`;
+
+  document.getElementById('weekday').textContent =
+    ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY',
+     'THURSDAY','FRIDAY','SATURDAY'][now.getDay()];
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
